@@ -1212,7 +1212,17 @@ at 0.86).
 was at it. ~600; its last write is it. 500 (`processor*/500`, mesh kept).
 Resume with `./run-simulation.sh --resume openfoam/gm_arc_M1.6_s46_euler_M0p9`,
 then `wall_breakdown.py`; s45 was not started and needs the full queue.
-s45, s46: *pending*
+Restarted 2026-11-29 22:26 UTC (s46 `--resume` from it. 500, then s45).
+**s46 result (2026-11-30): Ma 0.9 is −0.021, unsteady, near JPL.** Its
+`coefficients.csv` holds it. 501–2000 only (the first 592 its stay on the
+server in `postProcessing/forces/0`). Mx −0.0209 over the last 100 its,
+−0.022 over it. 501–2000; 100-it means −0.019 … −0.026, instantaneous
+−0.045 … +0.007; Cx 0.21 … 0.25. JPL −0.0271 at 0.86. So the Euler roll is
+strongly negative below Ma 1, about zero at 1.2–1.4, −0.015 at 1.6 and
+positive from 2.0.
+s45 (Ma 0.8) at it. 1500: 100-it means −0.027 … −0.040, about −0.034 from
+it. 500; Cx ≈ 0.18 (JPL −0.027 at 0.70–0.86).
+s45: *pending*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
