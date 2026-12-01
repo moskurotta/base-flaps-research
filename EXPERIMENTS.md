@@ -1233,6 +1233,14 @@ about 0.01 above JPL and 0.015 above Paek. Open: an Euler Ma 1.6 on the
 `rFar 1200` mesh (the far field differs between s48 and s37), and a
 time-accurate run for the unsteady range.
 
+### s49: Euler at Ma 1.1 (approved 2026-12-02)
+After s45–s48: the roll goes from −0.021 at Ma 0.9 to +0.007 at 1.2 with
+nothing in between. `gm_arc_M1.6_s49_euler_M1p1`: as s40, Ma 1.1 only
+(made the same way). 2000 its. No Paek or JPL point at 1.1 (JPL: −0.027 at
+0.86, −0.0076 at 1.31).
+Hypothesis: between the neighbours, −0.02 … +0.007, and unsteady like them.
+Result: *pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
