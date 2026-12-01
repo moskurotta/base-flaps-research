@@ -1222,7 +1222,16 @@ strongly negative below Ma 1, about zero at 1.2–1.4, −0.015 at 1.6 and
 positive from 2.0.
 s45 (Ma 0.8) at it. 1500: 100-it means −0.027 … −0.040, about −0.034 from
 it. 500; Cx ≈ 0.18 (JPL −0.027 at 0.70–0.86).
-s45: *pending*
+**s45 result (2026-11-30): Ma 0.8 is −0.033, unsteady, beyond JPL.** 2000
+its in 12.7 h. Mx −0.0342 over the last 100 its, −0.0327 over the last 500;
+100-it means −0.027 … −0.040 from it. 500, instantaneous −0.064 … +0.004;
+Cx 0.165 … 0.19, still falling. JPL −0.027 at 0.70 and 0.86.
+Summary of s45–s48: the Euler roll is −0.033 (0.8), −0.021 (0.9), +0.007
+(1.2), −0.001 (1.3), −0.003 (1.4), −0.015 (1.6); only 1.6 and above are
+steady. Below Ma 1 the sign and size are JPL's; at 1.2–1.4 our roll is
+about 0.01 above JPL and 0.015 above Paek. Open: an Euler Ma 1.6 on the
+`rFar 1200` mesh (the far field differs between s48 and s37), and a
+time-accurate run for the unsteady range.
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab

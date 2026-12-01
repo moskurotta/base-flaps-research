@@ -18,9 +18,9 @@ root = Path(sys.argv[1]); out = Path(sys.argv[2]); ru = "ru" in sys.argv[3:]
 CHORD, BIN = 140.0, 10.0        # mm; wall_breakdown.py bins the fin roll in 10 mm of chord
 SWEEP = [(1.2, "s26_M1p2"), (1.6, "s13_sector"), (1.9, "s24_M1p9"), (2.2, "s25_M2p2"), (2.5, "s22_M2p5"), (3.0, "s23_M3p0")]
 FINE = [(1.6, "s34_mdac"), (2.5, "s35_M2p5_mdac"), (3.0, "s36_M3p0_mdac")]     # s33 mesh, MDAC freestream
-EULER = [(0.9, "s46_euler_M0p9"), (1.2, "s40_euler_M1p2"), (1.3, "s47_euler_M1p3"), (1.4, "s48_euler_M1p4"), (1.6, "s37_euler"), (1.9, "s41_euler_M1p9"), (2.2, "s42_euler_M2p2"), (2.5, "s43_euler_M2p5"),
+EULER = [(0.8, "s45_euler_M0p8"), (0.9, "s46_euler_M0p9"), (1.2, "s40_euler_M1p2"), (1.3, "s47_euler_M1p3"), (1.4, "s48_euler_M1p4"), (1.6, "s37_euler"), (1.9, "s41_euler_M1p9"), (2.2, "s42_euler_M2p2"), (2.5, "s43_euler_M2p5"),
          (3.0, "s44_euler_M3p0")]
-UNSTEADY = {0.9, 1.2, 1.3, 1.4}     # Euler runs whose roll did not settle: drawn hollow
+UNSTEADY = {0.8, 0.9, 1.2, 1.3, 1.4}     # Euler runs whose roll did not settle: drawn hollow
 T = {"jpl": "эксперимент JPL", "edge": "Edge, Навье — Стокс (ламинарный)", "paek": "Paek и др., Эйлер",
      "cfd": "расчет, k-ω SST", "fine": "расчет, k-ω SST, подробная сетка", "eul": "расчет, Эйлер", "eulu": "расчет, Эйлер, не установился",
      "mach": r"$M_\infty$", "mx": r"$m_x$, $\alpha = 0$", "chord": "относительная хорда",
