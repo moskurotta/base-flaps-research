@@ -1249,6 +1249,43 @@ last-100 value is not representative here. With s45–s48 the Euler roll is
 near zero over Ma 1.1–1.4 (−0.001, +0.007, −0.001, −0.003), with the swing
 from −0.021 between Ma 0.9 and 1.1.
 
+### s50: why the Euler roll leaves Paek's curve below Ma 1.5 (analysis, no solve, 2026-12-02)
+Slices (`postProcess` cutting planes, p / rho / Ma) and `wall_breakdown` at
+it. 1900 and 2000 for s46, s49, s40, s47, s48, with s37 and s41 as steady
+references. Figure: `scripts/plot_euler_chordwise.py`.
+- **The chordwise fin loading is one pattern in x/β, β = √(M²−1).** Plotted
+  against distance from the LE divided by β, the sectional roll of s40, s47,
+  s48, s37, s41 and Paek's Fig. 12 (Ma 1.5) fall on one curve: positive to
+  25 mm, trough at 40, spike at 57 (the neighbour fin's LE shock), trough at
+  85–95, zero at 110–125, then a positive lobe out to at least 200.
+- **The roll is that pattern cut off at the trailing edge, 140 mm / β.**
+  Cut-off at 86 mm (Ma 1.9), 112 (1.6), 125 (1.5), 143 (1.4), 169 (1.3),
+  211 (1.2). The most negative roll is where the cut falls on the zero at
+  110–125 (Ma 1.5–1.6: ours −0.0154, Paek's minimum −0.0177 at 1.49). Below
+  Ma 1.5 the positive lobe comes onto the chord and cancels it: rear third
+  of the chord −0.024 (1.6), +0.003 (1.4), +0.018 (1.3), +0.029 (1.2).
+- **Not the unsteadiness.** Between it. 1900 and 2000 the 10 mm chord bins
+  change by ≤ 0.001 at Ma 1.2–1.4 (≤ 0.004 at 1.1); the pressure change is
+  in the wake (|ΔCp| up to 0.9 behind the base, < 0.05 around the fins).
+  The fin passage is supersonic at Ma ≥ 1.2 apart from the pockets behind
+  the detached LE shocks.
+- **Sensitivity:** the fin area is 11.7 S, so a mean pressure difference
+  between the two sides of ΔCp ≈ 0.003 is the whole 0.015 gap to Paek.
+- **Why Paek has no rise: not established.** His Fig. 12 stops at
+  x/β = 125, where the lobe starts, so his loading agrees with ours over
+  everything he shows. Candidates: his grid (108 × 33 × 57 for the whole
+  fin passage, 33 cells from fin to fin) smears the second shock arrival
+  at x/β ≈ 114; our lobe is a reflection from the mesh (cell-size jump
+  outside the fin wrap, the `rZone` seam at r = 120 mm). JPL's rise from
+  −0.0108 (1.62) to −0.0076 (1.31) is in the direction of the lobe at
+  about half our size.
+- `wall_breakdown.py --time T` read the newest sample instead of T when a
+  newer one existed; fixed.
+- Tests that would decide it: Ma 1.3 with first-order reconstruction (or a
+  mesh coarsened to Paek's passage resolution) — a return to about −0.015
+  puts the difference in his dissipation; Ma 1.3 with `rZone` moved out —
+  a change puts it in our mesh.
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)

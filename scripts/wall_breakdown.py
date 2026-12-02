@@ -129,7 +129,8 @@ def main() -> int:
                         "-fields", "(p wallShearStress)", *time_opt],
                        check=True, stdout=subprocess.DEVNULL)
     sample_root = case / "postProcessing" / "wallSample"
-    sample = max(sample_root.iterdir(), key=lambda t: float(t.name))
+    # --time T must not pick up a newer sample left by an earlier run
+    sample = max(sample_root.iterdir(), key=lambda t: float(t.name)) if args.time == "latestTime" else sample_root / args.time
 
     # key -> [Cx_p, Cx_v, Mx_p, Mx_v, area]; accumulated dimensional, normalised at the end
     rows: dict[tuple[str, str, str], list[float]] = {}
