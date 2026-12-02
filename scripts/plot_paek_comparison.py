@@ -18,9 +18,9 @@ root = Path(sys.argv[1]); out = Path(sys.argv[2]); ru = "ru" in sys.argv[3:]
 CHORD, BIN = 140.0, 10.0        # mm; wall_breakdown.py bins the fin roll in 10 mm of chord
 SWEEP = [(1.2, "s26_M1p2"), (1.6, "s13_sector"), (1.9, "s24_M1p9"), (2.2, "s25_M2p2"), (2.5, "s22_M2p5"), (3.0, "s23_M3p0")]
 FINE = [(1.6, "s34_mdac"), (2.5, "s35_M2p5_mdac"), (3.0, "s36_M3p0_mdac")]     # s33 mesh, MDAC freestream
-EULER = [(0.8, "s45_euler_M0p8"), (0.9, "s46_euler_M0p9"), (1.2, "s40_euler_M1p2"), (1.3, "s47_euler_M1p3"), (1.4, "s48_euler_M1p4"), (1.6, "s37_euler"), (1.9, "s41_euler_M1p9"), (2.2, "s42_euler_M2p2"), (2.5, "s43_euler_M2p5"),
+EULER = [(0.8, "s45_euler_M0p8"), (0.9, "s46_euler_M0p9"), (1.1, "s49_euler_M1p1"), (1.2, "s40_euler_M1p2"), (1.3, "s47_euler_M1p3"), (1.4, "s48_euler_M1p4"), (1.6, "s37_euler"), (1.9, "s41_euler_M1p9"), (2.2, "s42_euler_M2p2"), (2.5, "s43_euler_M2p5"),
          (3.0, "s44_euler_M3p0")]
-UNSTEADY = {0.8, 0.9, 1.2, 1.3, 1.4}     # Euler runs whose roll did not settle: drawn hollow
+UNSTEADY = {0.8, 0.9, 1.1, 1.2, 1.3, 1.4}     # Euler runs whose roll did not settle: hollow, mean of the last 500 its
 T = {"jpl": "эксперимент JPL", "edge": "Edge, Навье — Стокс (ламинарный)", "paek": "Paek и др., Эйлер",
      "cfd": "расчет, k-ω SST", "fine": "расчет, k-ω SST, подробная сетка", "eul": "расчет, Эйлер", "eulu": "расчет, Эйлер, не установился",
      "mach": r"$M_\infty$", "mx": r"$m_x$, $\alpha = 0$", "chord": "относительная хорда",
@@ -46,9 +46,9 @@ def digitized(name):
     return {n: sorted(v) for n, v in data.items()}
 
 
-def last100(case):
+def last100(case, n=100):
     with open(root / "results" / f"gm_arc_M1.6_{case}" / "coefficients.csv") as fh:
-        rows = list(csv.DictReader(fh))[-100:]
+        rows = list(csv.DictReader(fh))[-n:]
     return sum(float(r["Mx"]) for r in rows) / len(rows)
 
 
@@ -78,8 +78,8 @@ ax.plot(*zip(*f5["Present"]), "-o", color=ORANGE, lw=1.6, ms=4.5, mfc="white", l
 ax.plot(*zip(*f5["JPL Experiment"]), "s", color="#1b1b1a", ms=6.5, label=T["jpl"])
 ax.plot([m for m, _ in SWEEP], [last100(c) for _, c in SWEEP], "-o", color=BLUE, lw=2.2, ms=6, label=T["cfd"])
 ax.plot([m for m, _ in FINE], [last100(c) for _, c in FINE], "D", color=BLUE, ms=7, mfc="white", mew=1.8, label=T["fine"])
-ax.plot([m for m, _ in EULER], [last100(c) for _, c in EULER], "-*", color=GREEN, lw=1.8, ms=12, mec="white", mew=0.8, label=T["eul"])
-ax.plot([m for m, _ in EULER if m in UNSTEADY], [last100(c) for m, c in EULER if m in UNSTEADY], "*", color=GREEN, ms=12, mfc="white",
+ax.plot([m for m, _ in EULER], [last100(c, 500 if m in UNSTEADY else 100) for m, c in EULER], "-*", color=GREEN, lw=1.8, ms=12, mec="white", mew=0.8, label=T["eul"])
+ax.plot([m for m, _ in EULER if m in UNSTEADY], [last100(c, 500) for m, c in EULER if m in UNSTEADY], "*", color=GREEN, ms=12, mfc="white",
         mew=1.3, label=T["eulu"])
 ax.set_xlabel(T["mach"]); ax.set_ylabel(T["mx"]); ax.set_xlim(0.5, 3.2)
 ax.legend(frameon=False, fontsize=9.5, loc="upper left")

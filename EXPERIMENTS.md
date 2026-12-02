@@ -1239,7 +1239,15 @@ nothing in between. `gm_arc_M1.6_s49_euler_M1p1`: as s40, Ma 1.1 only
 (made the same way). 2000 its. No Paek or JPL point at 1.1 (JPL: −0.027 at
 0.86, −0.0076 at 1.31).
 Hypothesis: between the neighbours, −0.02 … +0.007, and unsteady like them.
-Result: *pending*
+The setup commit could not be pushed before the run (GitHub host key missing
+locally); the 19 tracked case files went to the server by rsync.
+**Result (2026-12-02): about −0.001, strongly unsteady; within the
+hypothesis.** 5,902,912 cells, 2000 its in 11.4 h. Mx −0.0079 over the last
+100 its but −0.0016 over the last 500 and −0.0013 over it. 500–2000; 100-it
+means −0.0079 … +0.0075, instantaneous −0.019 … +0.022; Cx 0.62 … 0.66. The
+last-100 value is not representative here. With s45–s48 the Euler roll is
+near zero over Ma 1.1–1.4 (−0.001, +0.007, −0.001, −0.003), with the swing
+from −0.021 between Ma 0.9 and 1.1.
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
