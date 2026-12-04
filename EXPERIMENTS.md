@@ -1286,6 +1286,25 @@ references. Figure: `scripts/plot_euler_chordwise.py`.
   puts the difference in his dissipation; Ma 1.3 with `rZone` moved out —
   a change puts it in our mesh.
 
+### s51, s52: the two tests of the Ma 1.3 positive lobe (approved 2026-12-04)
+After s50. Both from s47 (Euler, Ma 1.3, `rFar 1200`; Mx about −0.001,
+rear third of the chord +0.018), one change each:
+- s52 `gm_arc_M1.6_s52_euler_M1p3_rz200`: `rZone` 120 → 200 mm, so the
+  stitched inner | far seam is 113 mm from the fin tips instead of 33.
+  Hypothesis: if the lobe is a reflection from the seam, the rear-chord
+  loading changes (the returning wave arrives later or leaves the chord)
+  and the roll moves towards −0.015; unchanged within 0.002 clears the seam.
+  It does not test the cell growth between the fin wrap and the seam.
+- s51 `gm_arc_M1.6_s51_euler_M1p3_o1`: `reconstruct(rho|U|T)` wVanLeer →
+  upwind (first order) on the s47 mesh. Hypothesis: if numerical
+  dissipation removes the second shock arrival, the rear-chord lobe goes
+  and the roll returns to about −0.015, which makes Paek's coarse grid a
+  sufficient explanation; a lobe that survives first order is not a
+  resolution effect. First order on 5.9 M cells is not Paek's scheme on
+  0.2 M, so this bounds the effect, it does not reproduce his run.
+2000 its each, queue order s52, s51 (a mesh failure shows first).
+Result: *pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
