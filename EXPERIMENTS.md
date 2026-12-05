@@ -1303,7 +1303,19 @@ rear third of the chord +0.018), one change each:
   resolution effect. First order on 5.9 M cells is not Paek's scheme on
   0.2 M, so this bounds the effect, it does not reproduce his run.
 2000 its each, queue order s52, s51 (a mesh failure shows first).
-Result: *pending*
+**s52 result (2026-12-05): unchanged, the seam is cleared.** 12,887,005
+cells (the larger inner zone also refined the fin-tip blocks: 4.6× the
+prisms), 2000 its in 19.8 h, no memory failure (43 GB at it. 7). Mx −0.0009
+over the last 100 its, −0.0008 over the last 500 (s47: −0.0015 / −0.0007);
+instantaneous −0.0026 … +0.0011 over the last 500, half of s47's swing.
+Chord thirds at it. 2000: front +0.013, mid −0.030, rear +0.015 (s47:
++0.009, −0.030, +0.018). The rear-chord positive lobe is there with the
+seam 113 mm from the tips and on 2.2× the cells, so it is not a reflection
+from the seam and not under-resolution on our side.
+**s51: did not run.** HiSA has no first-order reconstruction: `upwind` is
+rejected, valid schemes are Minmod, wMUSCL, wSuperBee, wVanLeer. The
+dissipation test needs another form (a mesh coarsened towards Paek's
+passage resolution, or Minmod as a weaker version).
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
