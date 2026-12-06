@@ -1317,6 +1317,21 @@ rejected, valid schemes are Minmod, wMUSCL, wSuperBee, wVanLeer. The
 dissipation test needs another form (a mesh coarsened towards Paek's
 passage resolution, or Minmod as a weaker version).
 
+### s53: Ma 1.3 Euler on a fin region coarsened towards Paek's grid (approved 2026-12-07)
+After s52 and the failed s51: is the rear-chord positive lobe lost on a
+grid like Paek's (108 × 33 × 57 for the fin passage: about 3 mm from fin to
+fin at mid-span)? `gm_arc_M1.6_s53_euler_M1p3_coarse`: s47 with the four
+fin-region cell sizes doubled, `hFinChord` 2.5 → 5.0, `hFinSpan` 2.25 → 4.5,
+`hSlabOuter` 1.5 → 3.0, `hLE` 0.2 → 0.4; one change (fin-region resolution),
+everything else as s47. The 3 µm wall stack and growth 1.2 stay, so only
+the cells away from the walls coarsen. 2000 its.
+Hypothesis: if Paek's resolution is what removes the lobe, the rear third
+of the chord falls from +0.018 towards the −0.024 of Ma 1.6 and the roll
+goes to about −0.015; a roll still within 0.003 of zero means a grid twice
+as coarse keeps the lobe and his grid is not the explanation by itself
+(his scheme and domain remain).
+Result: *pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
