@@ -1343,6 +1343,44 @@ difference. Left: his scheme's dissipation (not reproducible here, HiSA
 has no first-order option), his single-passage domain and boundaries, and
 the fin tip and edge shapes of his model against ours.
 
+### s54: what makes the roll near zero at Ma 1.1–1.4 in our runs (analysis, no solve, 2026-12-07)
+Fin surface pressure (`wallSample` of s40, s47, s48, s37, s41) mapped on
+chord × radius for each side, and the net roll per 2.5 mm cell
+(`reports/figures/fin_maps_euler.png`); chord thirds of the SST runs from
+their `wall_breakdown.csv`.
+- **Each side carries one oblique compression band, the neighbour fin's LE
+  shock.** At Ma 1.6: concave side from (55 mm, r 48) to (80 mm, r 87);
+  convex side from (52 mm, r 40) to (95 mm, r 87). Compression on the concave
+  side is positive roll, on the convex side negative.
+- **Below Ma 1.5 a second band is on the chord**: the first one reflected
+  across the passage. Ma 1.3: concave side at 115–125 mm, r 65–85, and convex
+  side behind 100 mm at r 40–55. Ma 1.2: 105 mm and 90 mm. Ma 1.4: only the
+  convex-root one, behind 120 mm. None at Ma 1.6.
+- **The swing is on the outer half of the span, rear third of the chord**
+  (r > 62 mm, x > 90 mm): −0.034 (Ma 1.6), +0.004 (1.4), +0.019 (1.3),
+  +0.028 (1.2). That is where the second concave-side band lands. The inner
+  half changes by < 0.01.
+- Also growing as Mach falls: suction behind the LE bevel on both sides
+  (Cp −0.3 at Ma 1.2), which removes the front third's positive roll
+  (+0.032 at 1.6, +0.002 at 1.2).
+- **Viscosity changes every third by 0.01–0.02, and we have no viscous run
+  on the current mesh between Ma 1.2 and 1.6.** Ma 1.6, Euler s37 → SST s34:
+  front +0.032 → +0.036, mid −0.023 → −0.038, rear −0.024 → −0.003; the
+  Euler bump at 70 mm (first band) is gone in SST. Ma 1.2, Euler s40 → SST
+  s26 (older mesh, other Re): +0.002 / −0.024 / +0.029 → −0.009 / 0.000 /
+  +0.013. The totals agree (+0.007, +0.004) by cancellation.
+- **The experiments do not agree here either:** at Ma 1.2–1.3 JPL has
+  −0.008, MDAC fin-only +0.025 (our sign). Our 0 … +0.007 lies between.
+Proposed next steps, none approved:
+1. SST at Ma 1.3 (and 1.4) on the s33 mesh at MDAC conditions, as s34–s36:
+   the viscous answer where only Euler exists.
+2. Time-accurate (dual time) continuation of one Ma 1.3 run: a true mean
+   in place of the average of an unsettled pseudo-time run.
+3. Full 360° on the s53 coarse fin mesh (4 × 2.84 M = 11.4 M cells, fits):
+   drops the imposed 4-fold periodicity of the reflected-shock pattern.
+4. LE apex rounding (`finLERadius 0.16`) at Ma 1.3: the shock that
+   reflects is the detached LE shock; its strength depends on the edge.
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
