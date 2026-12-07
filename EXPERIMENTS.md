@@ -1330,7 +1330,18 @@ of the chord falls from +0.018 towards the −0.024 of Ma 1.6 and the roll
 goes to about −0.015; a roll still within 0.003 of zero means a grid twice
 as coarse keeps the lobe and his grid is not the explanation by itself
 (his scheme and domain remain).
-Result: *pending*
+**Result (2026-12-07): the lobe stays; the hypothesis that the grid removes
+it fails.** 2,838,166 cells (s47: 5,902,912), 2000 its in 4.0 h. Mx −0.0014
+over the last 100 its, −0.0016 over the last 500; 100-it means −0.0006 …
+−0.0017, instantaneous −0.0030 … +0.0002. Chord thirds at it. 2000: front
++0.010, mid −0.028, rear +0.016 (s47: +0.009, −0.030, +0.018; s52: +0.013,
+−0.030, +0.015); every 10 mm bin within 0.0012 of s47. Over 2.8 M, 5.9 M and
+12.9 M cells the Ma 1.3 roll is −0.0016, −0.0007, −0.0008: grid-independent
+to 0.001, against Paek's −0.015. A fin-to-fin cell of 3 mm, his mid-span
+value, keeps the lobe in HiSA, so his grid alone does not explain the
+difference. Left: his scheme's dissipation (not reproducible here, HiSA
+has no first-order option), his single-passage domain and boundaries, and
+the fin tip and edge shapes of his model against ours.
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
