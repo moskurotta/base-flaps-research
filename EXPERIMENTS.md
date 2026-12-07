@@ -1381,6 +1381,27 @@ Proposed next steps, none approved:
 4. LE apex rounding (`finLERadius 0.16`) at Ma 1.3: the shock that
    reflects is the detached LE shock; its strength depends on the edge.
 
+### s55, s56: k-ω SST at Ma 1.3 and 1.4, MDAC freestream (approved 2026-12-07)
+After s54 (step 1). The viscous counterparts of s47 and s48: as s34
+(s33 mesh, SST, MDAC conditions) with the Mach number and its freestream,
+and the s47 far field (`rFar 1200`, `hFar 120`) so each pairs with its
+Euler run on the same mesh.
+- s55 `gm_arc_M1.6_s55_M1p3_mdac`: Ma 1.3, MDAC Table 3 (PDF p.46)
+  Tt 50.2 °F, Pt 24 psia → T∞ 211.70 K, p∞ 75846.8 Pa (static × 101.6/80),
+  Re_D 2.72·10⁶.
+- s56 `gm_arc_M1.6_s56_M1p4_mdac`: Ma 1.4; MDAC has no 1.4 point, Tt
+  56.05 °F and Pt 23.57 psia are interpolated between its 1.3 and 1.6 rows
+  → T∞ 205.83 K, p∞ 64855.2 Pa, Re_D 2.60·10⁶.
+References (our sign): Euler −0.001 (1.3), −0.003 (1.4); JPL −0.0076 at
+1.31; MDAC fin-only +0.025 at 1.2 and +0.0094 at 1.6, no point between.
+2000 its each, queue order s55, s56.
+Hypothesis: the boundary layer weakens the reflected shock on the rear
+outer span, as it removed the first shock's bump at Ma 1.6 (s34), so the
+rear third drops below the Euler +0.018 / +0.003 and the roll goes
+negative, towards JPL: −0.003 … −0.010 at both. A roll at or above the
+Euler value says viscosity does not remove the reflected-shock lobe.
+Result: *pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
