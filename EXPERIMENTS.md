@@ -1400,7 +1400,18 @@ outer span, as it removed the first shock's bump at Ma 1.6 (s34), so the
 rear third drops below the Euler +0.018 / +0.003 and the roll goes
 negative, towards JPL: −0.003 … −0.010 at both. A roll at or above the
 Euler value says viscosity does not remove the reflected-shock lobe.
-Result: *pending*
+**s55 result (2026-12-08): Ma 1.3 SST is +0.0015; the hypothesis fails.**
+5,902,912 cells, 2000 its in 13.4 h. Mx +0.0019 over the last 100 its,
++0.0015 over the last 500 and over it. 500–2000; 100-it means +0.0009 …
++0.0024, instantaneous −0.0020 … +0.0063; Cx 0.672, C_Ab 0.222. Chord thirds
+at it. 2000: front +0.006, mid −0.020, rear +0.015 (Euler s47: +0.009,
+−0.030, +0.018). The rear-third lobe is as large as in the Euler run, so
+the SST boundary layer does not weaken the reflected shock's contribution;
+the mid-chord trough is shallower (−0.020 against −0.030), which moves the
+total up, not down. Against the references: JPL −0.0076 at 1.31, MDAC
+fin-only about +0.02 by interpolation between its 1.2 and 1.6 points.
+s56 (Ma 1.4) at it. 500: 100-it means +0.001 … +0.003.
+s56: *pending*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
