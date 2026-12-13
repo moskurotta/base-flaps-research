@@ -687,6 +687,17 @@ cylinder friction 0.0573 vs 0.0511, viscous Cx +11 %. Turbulence model
 is not what separates `finwake` from the Gmsh family; the finwake convex
 bevel stays attached for a reason SA does not reproduce either.
 
+**s16 extension (requested 2026-12-14): does the SA run converge?** At it.
+2000 the roll's 200-it means had levelled (−0.0006, −0.0006, −0.0004,
+−0.0005 from it. 1200) but the instantaneous range was still −0.0014 …
++0.0003, and Cx was still rising: 0.6600, 0.6643, 0.6677, 0.6705 over the
+same four blocks, +0.003 to +0.004 per 200 its. `endTime` 2000 → 5000 and
+`purgeWrite` 0 → 2, `run-simulation.sh --resume` (the resumed part lands in
+`postProcessing/forces/2000`); about 12 h at 14 s/it. Converged means: Cx
+200-it means within ±0.001 over the last 1000 its and the Mx range inside
+±0.0003. Otherwise SA has a limit cycle on this mesh like s14 and s21.
+*pending*
+
 ### s17–s23: second sector queue, prepared 2026-11-06 (not started)
 All clone `gm_arc_M1.6_s13_sector` (one change each, `endTime 2000`), to run
 back to back with `scripts/run_queue.sh` in the order below (cheapest and
