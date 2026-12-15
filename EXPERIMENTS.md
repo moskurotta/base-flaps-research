@@ -1424,6 +1424,40 @@ fin-only about +0.02 by interpolation between its 1.2 and 1.6 points.
 s56 (Ma 1.4) at it. 500: 100-it means +0.001 … +0.003.
 s56: *pending*
 
+### s57: 90° periodic sector of the snappy `finwake` mesh (requested 2026-12-15)
+After the review with the professor: `finwake` (+0.0085, 92 % of the fin-only
+target) is the only family with the MDAC sign, but at 13.3 M cells it sits on
+the server's memory limit, so nothing on it can be refined. A 90° wedge is
+the same problem at a quarter of the cells (as s13 was for the Gmsh mesh).
+Case `arc_M1.6_s57_sector` from `arc_M1.6_finwake` with `sectors 4`.
+The existing mesh cannot be cut: the fins sit on the ±Y/±Z axes, so the cut
+planes are at ±45°, diagonal to the Cartesian cells. Instead `blockMeshDict`
+is one quadrant of finwake's O-grid (a quarter of the core, half of two outer
+blocks, same 30 mm cells) turned −45° about X: the wedge spans ±45° around
+fin 0 and its flat sides are grid planes, patches `cutA`/`cutB`.
+`rebuild-mesh.sh` runs snappy on the wedge with the sides as plain patches,
+then pairs them as the cyclicAMI `wedgeA`/`wedgeB` and writes the
+`wedgeFaces` set for the single-processor constraint (the s13 pieces).
+`snappyHexMeshDict`, schemes, freestream and wall treatment are finwake's,
+unchanged; finwake's castellation ended at 6.47 M cells against
+`maxGlobalCells` 10.5 M, so that limit did not shape its mesh. `endTime`
+2000 (finwake had 1000 and its Cx was still drifting), `purgeWrite 2`.
+Not the same mesh as finwake: the background cells now meet the fin at 45°
+to their old orientation, and the snappy roll has moved between 0 and
++0.0085 with mesh changes (fin6, s02).
+Untested: snappy's layers where the body meets the side planes; the AMI
+weights of two independently snapped sides.
+Reference: there is no finwake solution to restart. The server was
+reinstalled on 2026-10-19 and holds only a re-meshed finwake (13,298,786
+cells, no time directories); `results/arc_M1.6_finwake/` (1000 its, Mx
++0.00852, flat to 0.00005 over the last 100 its, Cx 0.654 still drifting)
+is the comparison.
+Hypothesis: the sector reproduces finwake. Pass: Mx +0.0075 … +0.0095 and
+Cx within ±0.01 of 0.654 at it. 1000, and Mx steady over its. 1000–2000.
+A roll outside that says the snappy result depends on how the cells meet
+the fin, which is itself the answer to whether finwake can be trusted.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
