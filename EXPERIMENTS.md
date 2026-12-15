@@ -1477,7 +1477,27 @@ On the Gmsh mesh this change moved the roll away from MDAC (s17 −0.0022 →
 −0.0041, s34 −0.0034 → −0.0055).
 Hypothesis: none firm. Report Mx against +0.0094 (band +0.006 … +0.013),
 Cx against MDAC 0.640, and the base/forebody split.
-*pending*
+**Result (2026-12-16): Mx −0.0021, steady; the wrong sign, and the Gmsh
+family's value.** 3,308,306 cells (fuselage layers 12.8 of 13, fins 11.9;
+finwake 12.8 / 12.1), one skew face (4.77), dry-run OK. 2000 its in 7.1 h
+(12.8 s/it). 200-it means from it. 1000: Mx −0.0020, −0.0020, −0.0020,
+−0.0021, −0.0021 (last 200 its −0.00212 … −0.00208); Cx 0.654, 0.658,
+0.660, 0.661, 0.661. C_Af 0.447, C_Ab 0.214 (MDAC 0.490 / 0.150).
+cyclicAMI weights: source 0.9996 … 1.036, target 0.956 … 1.105, averages
+1.0000 / 0.9993, so the two snapped sides differ locally by up to 10 %.
+
+| fin roll | LE bevels | flat sides | TE bevels (concave + convex) | total |
+|---|---|---|---|---|
+| finwake | +0.0140 | −0.0159 | −0.0409 + 0.0515 = +0.0106 | +0.0086 |
+| s58 | +0.0128 | −0.0167 | −0.0513 + 0.0530 = +0.0017 | −0.0022 |
+| Gmsh s13 | +0.0124 | — | −0.0382 + 0.0402 = +0.0020 | −0.0022 |
+
+The whole difference to finwake is again the TE bevel pair: finwake's
+concave bevel carries −0.041 against the convex +0.052, here the two are
+−0.051 and +0.053 and cancel. By magnitude both bevels look like finwake's
+attached convex one (Gmsh, both separated: 0.038 / 0.040); no `te_map` yet,
+so that is an inference from the force, not from Cf. Two changes separate
+s58 from finwake (sector mesh, MDAC freestream); s57 isolates the mesh.
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
