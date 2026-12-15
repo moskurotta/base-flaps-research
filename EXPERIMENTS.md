@@ -1458,6 +1458,27 @@ A roll outside that says the snappy result depends on how the cells meet
 the fin, which is itself the answer to whether finwake can be trusted.
 *pending*
 
+### s58: MDAC freestream on the snappy sector (requested 2026-12-15)
+The roll target is MDAC data, and run 3's freestream matches no tunnel:
+unit Reynolds number 3.2e6/ft (LaRC 3.0, MDAC 7.0), Re_D 0.84e6 (LaRC 1.0,
+MDAC 2.33), Tt 436 K (LaRC 339, MDAC 293). Case `arc_M1.6_s58_sector_mdac`:
+`create_case.py --template arc_M1.6_s57_sector`, then
+`freestreamProperties` copied from s34: T∞ 193.79 K (MDAC Tt 67.75 °F),
+p∞ 46764.6 Pa, U∞ 446.47 m/s, kInf/omegaInf for the same I and muRatio.
+Re_D 2.32e6 and the temperatures are MDAC's; the pressure is MDAC's static
+× 101.6/80, the price of matching Re_D on an 80 mm body (it does not enter
+a coefficient). Mesh, schemes and run control as s57.
+Two changes against finwake (sector, freestream), by the user's decision:
+s57 isolates the first and its mesh is built (3,307,872 cells, Mesh OK,
+dry-run OK, not solved), so it can still be run to separate them.
+Wall: the 3 µm first cell was set for Re_D 0.84e6; y+ rises with the
+Reynolds number (s34: same stack, same conditions).
+On the Gmsh mesh this change moved the roll away from MDAC (s17 −0.0022 →
+−0.0041, s34 −0.0034 → −0.0055).
+Hypothesis: none firm. Report Mx against +0.0094 (band +0.006 … +0.013),
+Cx against MDAC 0.640, and the base/forebody split.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
