@@ -112,7 +112,7 @@ xi          {format_number(xi)};
 L           {format_number(chord_mm)};  // mm, stabilizer chord ({fin_note})
 Mach        {format_number(mach)};
 gamma       {format_number(gamma)};
-sectors     {sectors};   // periodic sectors: 1 = full body, N = one 360/N deg wedge with cyclic sides (Gmsh mesh only)
+sectors     {sectors};   // periodic sectors: 1 = full body, N = one 360/N deg wedge with cyclic sides
 
 
 // ************************************************************************* //

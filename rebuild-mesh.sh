@@ -10,7 +10,9 @@ set -euo pipefail
 # system/gmshParams is meshed by scripts/gen_mesh.py (zoned structured Gmsh
 # mesh, stitched in OpenFOAM; no OpenSCAD or snappyHexMesh); with
 # caseProperties `sectors N` > 1 only one periodic wedge is kept (cyclic
-# sides). Otherwise the snappy pipeline runs.
+# sides). Otherwise the snappy pipeline runs; there `sectors N` > 1 expects a
+# blockMeshDict that already is one wedge, with its flat sides as the patches
+# cutA and cutB, which are paired as a cyclicAMI after snappyHexMesh.
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
@@ -158,7 +160,11 @@ init_case() {
     L=$(foam_scalar "$params" L 140.0)
     SECTORS=$(foam_scalar "$params" sectors 1)
     if [ "$SECTORS" != 1 ] && [ "$MESHER" = snappy ]; then
-        usage_error "sectors $SECTORS: a periodic sector needs the Gmsh mesh (system/gmshParams)"
+        grep -q "cutA" "$CASE/system/blockMeshDict" && grep -q "cutB" "$CASE/system/blockMeshDict" \
+            || usage_error "sectors $SECTORS: system/blockMeshDict must be one wedge with side patches cutA and cutB"
+        for exe in createPatch topoSet; do
+            need_command "$exe"
+        done
     fi
 
     echo "case      : $CASE"
@@ -168,6 +174,7 @@ init_case() {
     else
         echo "geometry  : $GEOMETRY"
         echo "openscad  : $OPENSCAD"
+        [ "$SECTORS" = 1 ] || echo "sectors   : $SECTORS (blockMesh wedge, cyclicAMI sides wedgeA/wedgeB)"
     fi
     echo "params    : D=${D}mm N=$N xi=$XI L=${L}mm"
     echo "parallel  : $NP ranks"
@@ -236,11 +243,29 @@ generate_surface() {
 }
 
 build_mesh() {
+    local mesh_dict=()
+
     blockMesh
-    decomposePar -force
-    mpirun -np "$NP" snappyHexMesh -parallel -overwrite 2>&1 | tee log.snappyHexMesh
+    if [ "$SECTORS" != 1 ]; then
+        # The wedge's sides stay the plain patches cutA/cutB while snappy
+        # runs (its layer mover lets points slide on them). The fields have
+        # no entries for them, so 0/ is moved aside, and the decomposition
+        # for snappy leaves out the constraint on the wedgeFaces set, which
+        # exists only after the sides are paired.
+        mv 0 0.fields
+        sed '/^constraints/,/^}/d' system/decomposeParDict > system/decomposeParDict.mesh
+        mesh_dict=(-decomposeParDict system/decomposeParDict.mesh)
+    fi
+    decomposePar -force ${mesh_dict[@]+"${mesh_dict[@]}"}
+    mpirun -np "$NP" snappyHexMesh -parallel -overwrite ${mesh_dict[@]+"${mesh_dict[@]}"} 2>&1 | tee log.snappyHexMesh
     reconstructParMesh -constant 2>&1 | tee log.reconstructParMesh
     strip_frozen_points_zones
+    if [ "$SECTORS" != 1 ]; then
+        rm -f system/decomposeParDict.mesh
+        rm -rf 0
+        mv 0.fields 0
+        pair_sector_faces
+    fi
 
     grep -q "fuselage" constant/polyMesh/boundary || {
         echo "error: reconstructed constant/polyMesh is missing the fuselage patch" >&2
