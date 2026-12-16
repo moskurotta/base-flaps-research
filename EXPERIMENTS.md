@@ -1456,7 +1456,33 @@ Hypothesis: the sector reproduces finwake. Pass: Mx +0.0075 … +0.0095 and
 Cx within ±0.01 of 0.654 at it. 1000, and Mx steady over its. 1000–2000.
 A roll outside that says the snappy result depends on how the cells meet
 the fin, which is itself the answer to whether finwake can be trusted.
-*pending*
+**Result (2026-12-16): pass. The sector reproduces finwake: Mx +0.0098,
+steady.** 3,307,872 cells (a quarter of finwake's 13,298,786 is 3,324,697),
+Mesh OK (a first for the snappy family), fuselage layers 12.8 of 13
+(98.9 %), fins 11.9 (95.6 %; finwake 12.8 / 12.1). 2000 its in 6.8 h
+(12.3 s/it). At it. 901–1000, finwake's length: Mx +0.0095, Cx 0.655
+(finwake +0.0085, 0.654). Then Mx +0.0095 → +0.0098, flat from it. 1600
+(100-it means +0.00978 … +0.00980, instantaneous +0.00974 … +0.00987);
+Cx 0.658 → 0.6645, +0.0002 over the last 100. C_Af 0.457, C_Ab 0.208.
+cyclicAMI weights: averages 0.998 / 0.999, but one side's minimum is 0.18
+(s58: 0.956), a few badly matched faces of 53,319.
+
+| fin roll | LE bevels | flat sides | TE bevels (concave + convex) | total |
+|---|---|---|---|---|
+| finwake, it. 1000 | +0.0140 | −0.0159 | −0.0409 + 0.0515 = +0.0106 | +0.0086 |
+| s57, it. 2000 | +0.0133 | −0.0152 | −0.0404 + 0.0521 = +0.0117 | +0.0098 |
+| s58 (MDAC freestream) | +0.0128 | −0.0167 | −0.0513 + 0.0530 = +0.0017 | −0.0022 |
+
+- The split is finwake's, term by term, including the TE asymmetry
+  (concave −0.040 against convex +0.052). Turning the background cells by
+  45° and cutting to a wedge does not change the snappy result, so finwake
+  is reproducible and the sector is its stand-in at a quarter of the cost.
+- With s58 this separates the two changes: the mesh is neutral, and the
+  MDAC freestream (Re_D 0.84e6 → 2.32e6, T∞ 288 → 194 K) takes the roll
+  from +0.0098 to −0.0022, all of it on the concave TE bevel (−0.040 →
+  −0.051), which then cancels the convex one.
+- So the snappy family lands on the MDAC value (+0.0094) only at a Reynolds
+  number that is not MDAC's; at MDAC's it gives the Gmsh family's −0.002.
 
 ### s58: MDAC freestream on the snappy sector (requested 2026-12-15)
 The roll target is MDAC data, and run 3's freestream matches no tunnel:
