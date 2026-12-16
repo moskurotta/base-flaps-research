@@ -1525,6 +1525,35 @@ attached convex one (Gmsh, both separated: 0.038 / 0.040); no `te_map` yet,
 so that is an inference from the force, not from Cf. Two changes separate
 s58 from finwake (sector mesh, MDAC freestream); s57 isolates the mesh.
 
+### s59–s63: Mach sweep on the snappy sector at Re_D 0.84e6 (requested 2026-12-16)
+User's request after s57: a sweep at the conditions that gave the MDAC roll
+at Ma 1.6. All from s57 (`create_case.py --template arc_M1.6_s57_sector
+--Mach`), T∞ 288.15 K, and p∞ = 28536.7 × 1.6/Ma so that **Re_D stays
+0.84e6** (the user's choice; s22–s26 held p∞ and let Re_D drift 0.63–1.58e6,
+and s57/s58 showed the roll sign at Ma 1.6 depends on Re_D). kInf/omegaInf
+from `update_freestream` for the new p∞. Mesh dictionaries, schemes, 2000
+its as s57; the wall stack keeps roughly s57's y⁺ at constant Re_D.
+- s59 `arc_M1.6_s59_M1p9`: Ma 1.9, p∞ 24030.9 Pa.
+- s60 `arc_M1.6_s60_M2p2`: Ma 2.2, p∞ 20754.0 Pa.
+- s61 `arc_M1.6_s61_M2p5`: Ma 2.5, p∞ 18263.5 Pa.
+- s62 `arc_M1.6_s62_M3p0`: Ma 3.0, p∞ 15219.6 Pa.
+- s63 `arc_M1.6_s63_M1p2`: Ma 1.2, p∞ 38048.9 Pa, and a second change as in
+  s26: far-field radius 0.6 → 1.2 m in `blockMeshDict` (35 radial cells in
+  the outer blocks instead of 10, same size), so the nose wave's reflection
+  returns behind the base.
+Fin-only targets (CX5C04/05/06, φ 0 / 22.5 / 45, our sign): Ma 1.2 +0.0250 /
++0.0266 / +0.0218; 2.5 +0.0056 / +0.0113 / +0.0171; 3.0 +0.0192 / +0.0253 /
++0.0243; none at 1.9 and 2.2. Gmsh sector at fixed p∞ (s26, s24, s25, s22,
+s23): +0.0020 (unsteady), −0.0060, +0.0044, +0.0120, +0.0149.
+Caveat: MDAC ran at Re_D 2.33e6, where this mesh gives −0.0021 at Ma 1.6
+(s58), so agreement here is agreement at a Reynolds number that is not the
+tunnel's.
+Hypothesis: the roll stays positive over the whole range (no crossover), the
+TE bevel asymmetry of s57 persisting; a negative value at 1.9 would mean
+s57's +0.0098 sits on the edge of the same reversal.
+Queue order s59, s60, s61, s62, s63 (`scripts/run_queue.sh`), ~7 h each.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
