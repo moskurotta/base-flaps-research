@@ -378,6 +378,10 @@ patch_faces() {
 # seam-edge faces on one side only (s13: 18 faces moved by 45 um, one with
 # 5 vertices against 4); AMI couples the sides by geometric overlap, which
 # is the identity up to those faces. v2512 reads the keyword `transform`.
+# lowWeightCorrection: a face whose overlap weights sum below 0.2 takes its
+# own cell value. On snappy sectors the two snapped sides can leave a face
+# with zero overlap (s60: 25 faces of 53,307), which otherwise gets T = 0
+# and stops the solver in the thermo constructor.
 pair_sector_faces() {
     mv 0 0.fields
     cat > system/createPatchDict.sector <<'EOF'
@@ -391,6 +395,7 @@ patches
         {
             type cyclicAMI; neighbourPatch wedgeB; transform rotational;
             rotationAxis (1 0 0); rotationCentre (0 0 0);
+            lowWeightCorrection 0.2;
         }
         constructFrom patches; patches (cutA);
     }
@@ -400,6 +405,7 @@ patches
         {
             type cyclicAMI; neighbourPatch wedgeA; transform rotational;
             rotationAxis (1 0 0); rotationCentre (0 0 0);
+            lowWeightCorrection 0.2;
         }
         constructFrom patches; patches (cutB);
     }
