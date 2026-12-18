@@ -1552,7 +1552,40 @@ Hypothesis: the roll stays positive over the whole range (no crossover), the
 TE bevel asymmetry of s57 persisting; a negative value at 1.9 would mean
 s57's +0.0098 sits on the edge of the same reversal.
 Queue order s59, s60, s61, s62, s63 (`scripts/run_queue.sh`), ~7 h each.
-*pending*
+**Result (2026-12-18, s60 still running): the hypothesis fails. The roll
+reverses at Ma 1.9 (−0.0064), as on the Gmsh sector.** 2000 its each,
+6.9–7.5 h; mean of the last 200 its; Gmsh sector at fixed p∞ and report
+fin-only (φ 0 / 22.5 / 45) for comparison:
+
+| Ma | Mx | steady? | Cx | C_Ab | fin LE / flat / TE (concave, convex) | Gmsh sector | report fin-only |
+|---|---|---|---|---|---|---|---|
+| 1.2 (s63) | +0.0093 | still rising: +0.0090, +0.0092, +0.0093, +0.0093 | 0.714 | 0.246 | +0.105/−0.088, −0.300/+0.286, −0.054/+0.060 | +0.0020 | +0.0250 / +0.0266 / +0.0218 |
+| 1.6 (s57) | +0.0098 | yes | 0.665 | 0.208 | +0.127/−0.114, −0.080/+0.064, −0.040/+0.052 | −0.0022 | +0.0094 / +0.0057 / +0.0130 |
+| 1.9 (s59) | −0.0064 | yes (±0.00001) | 0.607 | 0.180 | +0.125/−0.114, −0.022/+0.003, −0.035/+0.036 | −0.0060 | — |
+| 2.2 (s60) | *running* | | | | | +0.0044 | — |
+| 2.5 (s61) | +0.0104 | yes (±0.00002) | 0.480 | 0.134 | +0.083/−0.081, −0.005/+0.014, −0.021/+0.021 | +0.0120 | +0.0056 / +0.0113 / +0.0171 |
+| 3.0 (s62) | +0.0144 | yes (±0.00001) | 0.416 | 0.106 | +0.070/−0.070, −0.004/+0.018, −0.015/+0.015 | +0.0149 | +0.0192 / +0.0253 / +0.0243 |
+
+- From Ma 1.9 up the snappy sector repeats the Gmsh sector to 0.0005–0.0016
+  although Re_D differs (0.84e6 here, 1.0–1.58e6 there): same reversal at
+  1.9, same recovery at 2.5 and 3.0 (in the MDAC φ scatter at 2.5, 25 %
+  below it at 3.0).
+- The two mesh families differ only at Ma 1.2 and 1.6, and there by the TE
+  bevel pair: s57 −0.040/+0.052 and s63 −0.054/+0.060 are asymmetric, s59
+  −0.035/+0.036 is balanced like every Gmsh case. So s57's +0.0098 is not
+  the low end of a curve that stays positive; it sits just below a reversal.
+- Ma 1.2 is steady here (Gmsh s26 oscillated −0.002 … +0.007) but is 37 %
+  of the MDAC value, and Cx still creeps (+0.001 per 200 its).
+- Meshes 3.30–3.31 M cells (s63 3.55 M with the 1.2 m far field), layers as
+  s57.
+- **s60 failed at start and was rerun.** Its snapped sides left 25 faces of
+  wedgeB with zero AMI overlap (weights min 0; s57/s59 0.18, s58/s61–s63
+  0.956); `decomposePar` wrote T = 0 there and the thermo constructor
+  trapped. Fix `5e27011`: `lowWeightCorrection 0.2` on the pair in
+  `rebuild-mesh.sh` (those faces take their own cell value), applied to
+  s60's existing mesh by editing `polyMesh/boundary` and re-decomposing.
+  s57–s59 and s61–s63 ran without it.
+*pending (s60)*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
