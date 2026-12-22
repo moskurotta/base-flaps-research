@@ -1421,8 +1421,17 @@ the SST boundary layer does not weaken the reflected shock's contribution;
 the mid-chord trough is shallower (−0.020 against −0.030), which moves the
 total up, not down. Against the references: JPL −0.0076 at 1.31, MDAC
 fin-only about +0.02 by interpolation between its 1.2 and 1.6 points.
-s56 (Ma 1.4) at it. 500: 100-it means +0.001 … +0.003.
-s56: *pending*
+**s56 result (2026-12-08): Ma 1.4 SST is +0.0022; same outcome.**
+5,902,912 cells, 2000 its in 14.3 h. Mx +0.0023 over the last 100 its,
++0.0022 over the last 500; 100-it means +0.0018 … +0.0026 from it. 600 on,
+instantaneous −0.0002 … +0.0040 (steadier than s55); Cx 0.662, C_Ab 0.217.
+Chord thirds at it. 2000: front +0.017, mid −0.028, rear +0.014 (Euler
+s48: +0.020, −0.027, +0.003). Here the SST rear-third lobe is larger than
+the Euler one, not smaller: the boundary layer strengthens the rear
+contribution at Ma 1.4, and the roll moves from the Euler −0.003 to
++0.002. Both SST points sit between JPL (negative) and MDAC fin-only
+(about +0.015 … +0.02), with the sign of MDAC. Viscosity is ruled out as
+the way to a negative roll below Ma 1.5.
 
 ### s57: 90° periodic sector of the snappy `finwake` mesh (requested 2026-12-15)
 After the review with the professor: `finwake` (+0.0085, 92 % of the fin-only
