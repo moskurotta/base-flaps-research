@@ -1596,6 +1596,36 @@ fin-only (φ 0 / 22.5 / 45) for comparison:
   s57–s59 and s61–s63 ran without it.
 *pending (s60)*
 
+### s64: 0.4 mm gap between the body and the fin root (approved 2026-12-26)
+The tunnel model was not fused. Each fin sat on its own three-component
+balance with a 0.02 in gap to the body, "taken off the total exposed span at
+the root chord" (RD-TM-72-1 Vol I p.6 and Fig. 2; the MDAC fin-only roll is
+fin-balance data, so the same mounting applies there). At our scale that is
+0.4 mm, 10 % of the fin thickness. Dahlke (RD-77-4 p.22) names the fin-body
+juncture as the primary influence on the roll, and the step-down body, which
+changes only the root region, changes the supersonic sign (his Fig. 13, 26).
+The gap fin F10 (0.22 in) showed a small effect, but only up to Ma 1.3.
+Case `arc_M1.6_s64_rootgap` from `arc_M1.6_s58_sector_mdac` (snappy sector,
+MDAC freestream, Mx −0.0021): `rootGap 0.4` in `caseProperties`. New
+geometry parameter `root_gap` in the scad (fins cut at r = R + gap,
+concentric with the body; 0 reproduces the old STL byte for byte), passed by
+`rebuild-mesh.sh`, inherited by `create_case.py`.
+Second change, forced by the first: the fin surface cells are 0.47 mm, larger
+than the gap, so a box around the root of fin 0 (`finRoot0`, x 0.657–0.803,
+y 0.0396–0.0412, z −0.0020–0.0055) is refined to level 8 (0.117 mm, 3–4
+cells across the gap). The 13-layer stack (0.59 mm) does not fit in the gap;
+snappy will thin or drop the layers there, so the slot flow is under-resolved
+at the walls (gap Reynolds number ~8000, pressure-driven). If the roll moves,
+a fused control with the same box (s65) is needed before reading it as the
+gap's effect; the snappy roll has moved with mesh changes before (fin6, s02).
+Mesh first, check layer coverage and checkMesh at the root, then solve
+2000 its as s58.
+Hypothesis: the gap lets the concave-side pressure leak to the convex side
+along the root and changes the root-chord loading; pass (as an effect) is
+Mx moving by more than 0.002 from −0.0021. Towards +0.0094 would point to
+the mounting as part of the MDAC sign; no change rules the gap out.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
