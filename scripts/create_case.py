@@ -88,6 +88,7 @@ def write_case_properties(
     mach: float,
     gamma: float,
     sectors: int,
+    root_gap_mm: float = 0.0,
 ) -> None:
     fin_note = "clean-body baseline: no stabilizers" if n_fins == 0 else f"L/D = {format_number(chord_mm / diameter_mm)}"
     text = f"""/*--------------------------------*- C++ -*----------------------------------*\\
@@ -113,6 +114,7 @@ L           {format_number(chord_mm)};  // mm, stabilizer chord ({fin_note})
 Mach        {format_number(mach)};
 gamma       {format_number(gamma)};
 sectors     {sectors};   // periodic sectors: 1 = full body, N = one 360/N deg wedge with cyclic sides
+rootGap     {format_number(root_gap_mm)};   // mm, radial gap between body and fin root (0 = fused)
 
 
 // ************************************************************************* //
@@ -179,6 +181,11 @@ def create_case(
             sectors = int(parse_scalar((template / "constant" / "caseProperties").read_text(), "sectors"))
         except (OSError, ValueError):
             sectors = 1
+    # the root gap has no option: it is inherited from the template
+    try:
+        root_gap_mm = parse_scalar((template / "constant" / "caseProperties").read_text(), "rootGap")
+    except (OSError, ValueError):
+        root_gap_mm = 0.0
     if sectors != 1 and (n_fins == 0 or sectors != n_fins):
         raise ValueError("sectors must be 1 or equal to N (one fin per periodic wedge)")
 
@@ -201,6 +208,7 @@ def create_case(
         mach=mach,
         gamma=gamma,
         sectors=sectors,
+        root_gap_mm=root_gap_mm,
     )
     u_mag = update_freestream(case, mach, gamma)
     (case / "case.foam").touch()

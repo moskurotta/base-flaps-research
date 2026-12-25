@@ -24,6 +24,9 @@ R_edge        = 38.0;   // sharp leading/trailing edge arc radius
 R_out         = 40.0;   // outer arc radius of full-thickness section
 
 root_embed    = 2.0;    // R - A: fin anchored at its stowed mid-radius A = 1.900 in
+root_gap      = 0.0;    // radial gap between body and fin root, mm. 0 = fused (default).
+                        // The tunnel fins sat on balances with a 0.02 in gap (0.4 mm here),
+                        // taken off the span at the root (RD-TM-72-1 Vol I, p.6 and Fig. 2).
 delta         = 45.0;   // leading/trailing edge included wedge angle, deg — Table 4 delta*
 
 // ── Derived constants ─────────────────────────────────────────────────────────
@@ -229,10 +232,16 @@ module stabilizer_one() {
 }
 
 module stabilizers() {
-    for (k = [0 : N - 1])
-        rotate([0, 0, k * 360 / N])
-            mirror([1, 0, 0])          // arc sweeps toward +Z instead of -Z
-                stabilizer_one();
+    difference() {
+        for (k = [0 : N - 1])
+            rotate([0, 0, k * 360 / N])
+                mirror([1, 0, 0])          // arc sweeps toward +Z instead of -Z
+                    stabilizer_one();
+        // root gap: cut the fins off at r = R + root_gap, concentric with the body
+        if (root_gap > 0)
+            translate([0, 0, total_len - L - 1])
+                cylinder(h = L + 2, r = R + root_gap, $fn = FN_BODY);
+    }
 }
 
 // ── Assembly ──────────────────────────────────────────────────────────────────

@@ -158,6 +158,7 @@ init_case() {
     N=$(foam_scalar "$params" N 4)
     XI=$(foam_scalar "$params" xi 90)
     L=$(foam_scalar "$params" L 140.0)
+    ROOT_GAP=$(foam_scalar "$params" rootGap 0)
     SECTORS=$(foam_scalar "$params" sectors 1)
     if [ "$SECTORS" != 1 ] && [ "$MESHER" = snappy ]; then
         grep -q "cutA" "$CASE/system/blockMeshDict" && grep -q "cutB" "$CASE/system/blockMeshDict" \
@@ -176,7 +177,7 @@ init_case() {
         echo "openscad  : $OPENSCAD"
         [ "$SECTORS" = 1 ] || echo "sectors   : $SECTORS (blockMesh wedge, cyclicAMI sides wedgeA/wedgeB)"
     fi
-    echo "params    : D=${D}mm N=$N xi=$XI L=${L}mm"
+    echo "params    : D=${D}mm N=$N xi=$XI L=${L}mm rootGap=${ROOT_GAP}mm"
     echo "parallel  : $NP ranks"
 }
 
@@ -217,7 +218,7 @@ export_part() {
 
     "$OPENSCAD" \
         -o "$stl" \
-        -D "D=$D; N=$N; xi=$XI; L=$L; EXPORT=\"$part\";" \
+        -D "D=$D; N=$N; xi=$XI; L=$L; root_gap=$ROOT_GAP; EXPORT=\"$part\";" \
         "$GEOMETRY"
 
     surfaceCheck "$stl" 2>&1 | tee "$log" >/dev/null || true
