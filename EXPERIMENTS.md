@@ -1654,6 +1654,20 @@ on the lowest ~0.8 mm of the fin sides.
   `finRoot0` box.
 
 
+### s65: fused control for s64, same root refinement box (approved 2026-12-27)
+s64 changed two things against s58: the 0.4 mm root gap and the level-8 box
+`finRoot0` around the root of fin 0. Case `arc_M1.6_s65_rootbox` from
+`arc_M1.6_s58_sector_mdac`: `snappyHexMeshDict` is s64's (same box, same
+level), `rootGap 0`, everything else s58's. One change against s58 (the box),
+one against s64 (the gap).
+Not a perfect control: without the gap the junction is a plain corner and
+snappy will probably keep more of the layers there than in s64; the layer
+counts are reported with the result.
+Hypothesis: the box alone does not move the roll (Mx within 0.001 of s58's
+−0.0021), so s64's +0.0026 is the gap. A shift of about +0.0026 here would
+make s64 a mesh effect.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)

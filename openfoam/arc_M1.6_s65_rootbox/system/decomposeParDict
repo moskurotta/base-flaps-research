@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+numberOfSubdomains 12;
+
+method          scotch;
+
+// Both sides of the periodic pair on one processor: HiSA evaluates boundaries
+// with blocking communication, which a distributed AMI rejects. The faceSet
+// is written by rebuild-mesh.sh.
+constraints
+{
+    sector
+    {
+        type    singleProcessorFaceSets;
+        sets    ((wedgeFaces -1));
+    }
+}
+
+
+// ************************************************************************* //
