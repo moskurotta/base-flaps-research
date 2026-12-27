@@ -1624,7 +1624,35 @@ Hypothesis: the gap lets the concave-side pressure leak to the convex side
 along the root and changes the root-chord loading; pass (as an effect) is
 Mx moving by more than 0.002 from −0.0021. Towards +0.0094 would point to
 the mounting as part of the MDAC sign; no change rules the gap out.
-*pending*
+**Result (2026-12-27): Mx +0.00045, steady; +0.0026 from s58, an effect by
+the stated threshold, but small against the target and not yet separable
+from the mesh change.** 4,607,337 cells (s58 3,308,306), one skew face
+(4.18), non-orthogonality max 75°. 2000 its in 9.95 h (17.7 s/it). 200-it
+means from it. 1000: Mx +0.00043, +0.00045, +0.00045, +0.00045, +0.00045
+(last 100 its +0.00043 … +0.00047); Cx 0.651 → 0.658 (s58 0.654 → 0.661).
+C_Af 0.444, C_Ab 0.214 (s58 0.447 / 0.214).
+Layers: fuselage 5.88 of 13 (48.6 % of 247,935 faces), fins 2.79 (28.3 % of
+174,265); s58 12.8 / 11.9 on 111,885 / 43,453 faces. The box added ~267,000
+level-8 wall faces and ~80 % of them have no layers; extruded faces rose
+from ~152,000 to 212,667, so the layers outside the box are inferred intact
+(not mapped). No layers on the gap walls, on the body beside the root, or
+on the lowest ~0.8 mm of the fin sides.
+
+| fin roll | LE bevels (concave + convex) | flat sides (concave + convex) | TE bevels (concave + convex) | total |
+|---|---|---|---|---|
+| s58, fused | +0.1284 − 0.1156 = +0.0128 | −0.0818 + 0.0652 = −0.0166 | −0.0513 + 0.0530 = +0.0017 | −0.0021 |
+| s64, 0.4 mm gap | +0.1281 − 0.1155 = +0.0126 | −0.0792 + 0.0647 = −0.0145 | −0.0508 + 0.0532 = +0.0024 | +0.0005 |
+
+- The whole change is on the concave flat side (−0.0818 → −0.0792), spread
+  over the chord (thirds −0.051/+0.004/−0.035 → −0.052/+0.006/−0.034); the
+  bevels and the convex side move by ≤ 0.0007. The span lost to the gap
+  (0.4 of ~53 mm) accounts for at most ~0.0006 per side.
+- Direction: towards MDAC (+0.0094), covering 23 % of the distance from
+  s58. The gap alone does not give the MDAC sign with any margin.
+- Not separable yet from the level-8 box and the missing layers at the
+  junction. Control proposed (s65, not approved): s58 fused with the same
+  `finRoot0` box.
+
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
