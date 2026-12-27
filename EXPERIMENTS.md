@@ -1690,9 +1690,11 @@ before anything was solved.
 Where a twin exists the fin angle is the only change. s70 and s71 use the
 1.2 m far field, as s55. The fin root is still fused (no 0.02 in gap). 2000
 its each; s70 and s71 may oscillate and need more. Queue order as listed.
-`scripts/check_fin.py` compares the fin with the report's drawing: at 90° all
-13 dimensions match, at 79.61° five fail. It is repeated on the wall of the
-first finished mesh.
+`scripts/check_fin.py` compares the fin with the report's drawing: the scad's
+90° fin and the wall of the finished s66 mesh match on all 14 checks (arc
+90.00°, R 36.000 / 40.000 mm, b/2 2.638 in), the 79.61° fin fails five. s66
+mesh: 6,136,150 cells, checkMesh as s34's (skewness 6.04 on 830 faces at the
+LE, aspect ratio 1766, non-orthogonality max 85.5°).
 Hypothesis: the taller fin raises the roll at Ma 2.5 and 3.0 by up to 30 %,
 which would bring Ma 3.0 to the MDAC φ = 0 value (+0.019). At Ma 1.6 the roll
 is a small residual of ±0.12 terms and its change cannot be predicted: a value

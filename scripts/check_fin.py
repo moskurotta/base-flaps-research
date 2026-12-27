@@ -6,7 +6,7 @@ Usage:
 
 The STL may be the scad's stabilizers.stl (mm) or the wall of a finished
 mesh (m, --scale 1000), extracted in the case with
-    surfaceMeshExtract -constant -patches '(stabilizers)' fins.stl
+    surfaceMeshExtract -constant -patches '(stabilizers)' fins.stl     # writes fins_0.stl
 The targets are the report's own dimensions (fin F1: RD-TM-72-1 Vol 1 Fig. 2,
 PDF p.29; TD-77-5 Fig. 2, PDF p.50; Table 4) at 1 in = 20 mm, not our scad.
 """
@@ -23,14 +23,18 @@ ROOT = 1.900   # A: anchor radius, in
 
 
 def section(tris, x0):
-    """Points (horizontal, up) where the triangles cross x = x0, seen from behind looking upstream."""
+    """Points (horizontal, up, side) where the triangles cross x = x0, seen
+    from behind looking upstream. side: which way the triangle faces, left or right."""
     pts = []
     for t in tris:
+        y0, y1, y2 = (p[1] for p in t)
+        x_0, x_1, x_2 = (p[0] for p in t)
+        left = (x_1 - x_0) * (y2 - y0) - (x_2 - x_0) * (y1 - y0) > 0
         for a, b in ((0, 1), (1, 2), (2, 0)):
             (xa, ya, za), (xb, yb, zb) = t[a], t[b]
             if (xa - x0) * (xb - x0) < 0:
                 s = (x0 - xa) / (xb - xa)
-                pts.append((-(za + s * (zb - za)), ya + s * (yb - ya)))
+                pts.append((-(za + s * (zb - za)), ya + s * (yb - ya), left))
     return pts
 
 
@@ -68,39 +72,38 @@ def main() -> int:
         return 1
     xs = [p[0] for t in tris for p in t]
     x_le, x_te = min(xs), max(xs)
-    pts = section(tris, 0.5 * (x_le + x_te))
+    # Mid-chord, off by a fraction of a cell: a mesh can have nodes exactly there.
+    pts = section(tris, 0.5 * (x_le + x_te) + 0.137)
 
     # The outline is two concentric arcs joined by the tip (and root) faces.
-    # The convex side is the one away from the arc centre: split by radius
-    # about a first centre estimate, then fit each arc on its own.
-    up = [p for p in pts if p[1] > 45.0]
-    h, u, _ = circle(up)
-    for _ in range(20):
-        d = [math.hypot(p[0] - h, p[1] - u) for p in up]
-        lo, hi = min(d), max(d)
-        inner = [p for p, r in zip(up, d) if r < lo + 0.1 * (hi - lo)]
-        outer = [p for p, r in zip(up, d) if r > hi - 0.1 * (hi - lo)]
-        (h1, u1, r_in), (h2, u2, r_out) = circle(inner), circle(outer)
-        h, u = 0.5 * (h1 + h2), 0.5 * (u1 + u2)
+    # Fit each arc on its own, without the tip: a mesh clusters its nodes on
+    # the tip face, between the two radii, and they would bias both fits.
+    top = max(p[1] for p in pts)
+    sides = [p for p in pts if 45.0 < p[1] < top - 6.0]
+    arcs = [[p[:2] for p in sides if p[2] == left] for left in (True, False)]
+    (h1, u1, r1), (h2, u2, r2) = (circle(side) for side in arcs)
+    h, u, r_in, r_out = 0.5 * (h1 + h2), 0.5 * (u1 + u2), min(r1, r2), max(r1, r2)
     r_mid = 0.5 * (r_in + r_out)
     root = (0.0, ROOT * IN)
-    tip = max(outer, key=lambda p: p[1]), max(inner, key=lambda p: p[1])
-    mid_tip = tuple(0.5 * (a + b) for a, b in zip(*tip))
-    ang = lambda p: math.atan2(p[1] - u, p[0] - h)
-    arc = math.degrees(ang(root) - ang(mid_tip)) % 360
-    arc = min(arc, 360 - arc)
+    # Angles about the arc centre, from the root; the tip face is the far end.
+    a_root = math.atan2(root[1] - u, root[0] - h)
+    turn = [(a_root - math.atan2(p[1] - u, p[0] - h)) % (2 * math.pi) for p in pts if p[1] > 45.0]
+    a_tip = max(turn)
+    mid_tip = (h + r_mid * math.cos(a_root - a_tip), u + r_mid * math.sin(a_root - a_tip))
+    arc = math.degrees(a_tip)
 
     rows = [
         ("R1, mid-thickness radius (in)", r_mid / IN, 1.900, 0.005),
         ("R2, outer radius (in)", r_out / IN, 2.000, 0.005),
         ("R3, inner radius (in)", r_in / IN, 1.800, 0.005),
+        ("the two arcs' centres apart (in)", math.hypot(h1 - h2, u1 - u2) / IN, 0.0, 0.005),
         ("t, thickness (in)", (r_out - r_in) / IN, 0.200, 0.005),
         ("arc centre above the root (in)", (u - root[1]) / IN, 1.343, 0.005),
         ("arc centre beside the root (in)", abs(h) / IN, 1.343, 0.005),
         ("angle at the root, Fig. 2 (deg)", math.degrees(math.atan2(u - root[1], abs(h))), 45.0, 0.3),
         ("arc from root to tip (deg)", arc, 90.0, 0.5),
         ("tip off the root's radial line (in)", mid_tip[0] / IN, 0.0, 0.005),
-        ("b/2 with the 0.02 in gap taken off (in)", (max(p[1] for p in pts) - 40.0) / IN - 0.02, 2.64, 0.005),
+        ("b/2 with the 0.02 in gap taken off (in)", (top - 40.0) / IN - 0.02, 2.64, 0.005),
         ("C_R, chord (in)", (x_te - x_le) / IN, 7.0, 0.01),
         ("trailing edge at the base, x (in)", x_te / IN, 40.0, 0.005),
     ]
