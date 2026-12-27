@@ -12,7 +12,7 @@ A zoned structured Gmsh mesh is being developed to replace snappy (see
 See `README.md` for the parameter space and physical setup.
 
 Work is currently on two hand-tuned tracked cases at Ma 1.5, not an automated
-sweep: `openfoam/arc` (N = 4, ξ = 79.61°, L = 140 mm) and `openfoam/arc_no_stab`
+sweep: `openfoam/arc` (N = 4, ξ = 79.61° as committed, see below; L = 140 mm) and `openfoam/arc_no_stab`
 (N = 0, the clean-body baseline — `arc` with every stabilizer reference removed).
 The 108-case `(N, ξ, L/D, Ma)` factorial is the eventual target but no script
 drives it; `scripts/sweep.py` and `openfoam/template/` were removed.
@@ -119,12 +119,19 @@ layout, Table 4 row F1 the fin numbers.
 | `R - root_embed` | 38 | A, anchor radius | 1.900 |
 | `delta` | 45° | δ*, LE/TE wedge | 45 |
 
-`xi` is the one value the report does not state directly. Table 4 gives
-`b/2 = 2.64 in`, and `S_f = C_R × b/2 = 18.48 in²` with taper ratio 1.00 — so
-`b/2` is the span of the unwrapped rectangular panel, i.e. the developed arc
-length at R₁, giving `xi = 2.64/1.900 rad = 79.61°`. Measuring the Figure 2
-rear-view sketch independently gives 81.7°. Do **not** round it to 90°: four
-fins at 90° tile 360° exactly, leaving zero stow clearance.
+`xi` = **90°** (since 2026-12-27). Figure 2 labels 45° between the tangent at the
+fin root and the line to the arc centre, and the open fin's tip lies on the
+root's radial line, so the arc spans 180° − 2·45° = 90° (TD-77-5 Fig. 2, PDF
+p.50). RD-TM-72-1 Vol 1 Fig. 2 (PDF p.29) puts the centre 1.343 in =
+1.900·cos 45° from the root-tip line. `b/2 = 2.64 in` is the **projected**
+height above the body, without the 0.02 in root gap (90° gives 2.638 in), not
+the developed arc length. RD-77-4 (PDF p.8) calls it the chord of an arc that
+"encloses a quadrant".
+
+**Every finned case up to s65 was run with `xi 79.61`**, from reading `b/2` as
+arc length: the fin is 47.9 mm tall instead of 53.2 mm. Those runs compare with
+each other, not with the report. Their `caseProperties` keep 79.61, and
+`create_case.py` does not inherit `xi` from the template (its default is 90).
 
 The nose is a **secant** ogive, not tangent. The report's three nose dimensions
 (34.00R, centre 12.19 in aft and 31.74 in below the axis) are mutually
@@ -326,7 +333,7 @@ Geometry-only check, no OpenFOAM needed — renders the solid, prints the derive
 constants and confirms closure:
 
 ```bash
-openscad -o /tmp/chk.stl -D 'D=80;N=4;xi=79.61;L=140;EXPORT="";' \
+openscad -o /tmp/chk.stl -D 'D=80;N=4;xi=90;L=140;EXPORT="";' \
   geometry/arc_stabilizers.scad 2>&1 | grep -E 'ECHO|Status|manifold'
 ```
 

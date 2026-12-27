@@ -47,7 +47,7 @@ Cross-section view (perpendicular to axis):
 | Parameter | Symbol | Scad variable | Current value |
 |---|---|---|---|
 | Number of fins | N | `N` | 4 (`openfoam/arc`), 0 (`openfoam/arc_no_stab`) |
-| Arc angle | ξ | `xi` | 79.61° |
+| Arc angle | ξ | `xi` | 90° (cases up to s65: 79.61°) |
 | Fin chord | L | `L` | 140 mm (L/D = 1.75) |
 | Arc radii | — | `R_in`, `R_edge`, `R_out` | 36 / 38 / 40 mm (fixed) |
 | Edge wedge angle | δ | `delta` | 45° (included) |
@@ -55,9 +55,8 @@ Cross-section view (perpendicular to axis):
 
 `L` is absolute millimetres, not a ratio — `R_in`, `R_edge`, and `R_out` are likewise absolute, and `assert(R_out == R)` pins `D` to 80 mm unless all three are changed together.
 
-ξ is not stated directly in the source report — it is derived from the tabulated
-fin semi-span; see `CLAUDE.md` for the derivation and why it must not be rounded
-to 90°. The arc centre is tied to ξ/2, so changing `xi` moves it automatically.
+ξ = 90° follows from the report's fin drawing; see `CLAUDE.md`. Cases up to s65 were
+run with 79.61°, a misreading of the fin semi-span. The arc centre is tied to ξ/2, so changing `xi` moves it automatically.
 
 **Fin placement:** The first fin is always rooted on the +Y axis. Additional fins are placed at equal angular spacing (360°/N), each sweeping the same rotational sense — which is what produces the induced roll. For odd N the configuration is laterally asymmetric. `N = 0` emits the bare fuselage.
 
@@ -194,7 +193,7 @@ dictionaries (including `system/gmshParams`), rewrites
 
 ```bash
 python3 scripts/create_case.py --template openfoam/gm_arc_M1.6 --case openfoam/gm_arc_M2p0 \
-    --N 4 --xi 79.61 --L 140 --Mach 2.0
+    --N 4 --xi 90 --L 140 --Mach 2.0
 ```
 
 Clone a finned case for fins (`gm_arc_M1.6`, `arc`) and a bare one for a bare
@@ -363,4 +362,4 @@ Before trusting coefficients from a case, require:
 - y+ is reviewed on representative cases before using wall-sensitive quantities. The layers are designed for wall-resolved y+ < 1, not wall functions.
 - **Reference target:** the fin-only roll of report B1F1 at Ma 1.6, α = 0, φ = 0 (MDAC CX5C04): C_ℓ = −0.0094 (S_ref = πd²/4, L_ref = d), i.e. `Mx = +0.0094` here. The pass band is the measured φ scatter, `Mx` +0.006 … +0.013. The totals (−0.016 LaRC, −0.023 MDAC) include model hardware we don't simulate; see `CLAUDE.md` → Validation target. The same report gives axial force at Ma 1.6 as C_Af ≈ 0.40 (forebody) and C_Ab ≈ 0.10 (base, full base area). Compare the base-disk and forebody shares separately, not just the total `Cx`.
 - For the clean-body baseline (`openfoam/arc_no_stab`), `Cy`, `Cz`, and all three moments should be ≈ 0 by axisymmetry at 0° AoA — a useful check on the mesh and the force integration before trusting the finned cases. Use the baseline, not a finned case, for this check: a finned case is *expected* to carry non-zero `Mx`.
-- Geometry stage only (no OpenFOAM): `openscad -o /tmp/chk.stl -D 'D=80;N=4;xi=79.61;L=140;EXPORT="";' geometry/arc_stabilizers.scad` must report `3D object (manifold)` and `Status: NoError`.
+- Geometry stage only (no OpenFOAM): `openscad -o /tmp/chk.stl -D 'D=80;N=4;xi=90;L=140;EXPORT="";' geometry/arc_stabilizers.scad` must report `3D object (manifold)` and `Status: NoError`.

@@ -14,7 +14,7 @@
 
 D             = 80.0;   // fuselage outer diameter, mm
 N             = 4;      // number of stabilizers
-xi            = 79.61;  // stabilizer arc span, degrees — b/2 = 2.64 in developed at R_edge
+xi            = 90;     // stabilizer arc span, degrees — report Fig. 2 (45 deg at the root)
 L             = 140.0;  // axial stabilizer chord length, mm — Table 4 C_R = 7.0 in
 
 R_nose        = 0.5;  // spherical nose-tip radius, mm — small blunting, tangent to ogive

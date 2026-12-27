@@ -17,7 +17,7 @@ plus `results/<case>/wall_breakdown.csv` for the base/forebody split.
    current baseline case. If a result is neutral or better, that case becomes
    the new baseline; if not, the baseline stays.
 2. **Cases go through the normal pipeline.** First clone the baseline with
-   `python3 scripts/create_case.py --template openfoam/<baseline> --case openfoam/<new> --N 4 --xi 79.61 --L 140 --Mach 1.6`.
+   `python3 scripts/create_case.py --template openfoam/<baseline> --case openfoam/<new> --N 4 --xi 90 --L 140 --Mach 1.6`.
    Then edit dictionaries, run `./rebuild-mesh.sh openfoam/<new>` and
    `./run-simulation.sh openfoam/<new>`. No hand-copied case directories and no
    hand-edited meshes.
