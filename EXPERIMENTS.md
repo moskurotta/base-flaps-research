@@ -1668,6 +1668,34 @@ Hypothesis: the box alone does not move the roll (Mx within 0.001 of s58's
 make s64 a mesh effect.
 *pending*
 
+### s66–s71: Gmsh Mach sweep with the 90° fin (approved 2026-12-27)
+Every finned case so far has `xi 79.61`, from reading the report's b/2 as arc
+length. The drawings give a 90° arc (CLAUDE.md, "Reference configuration"):
+the fin is 53.2 mm tall instead of 47.9 mm and its bow 11.1 mm instead of
+8.8 mm. This repeats the s13-mesh sweep with `xi 90` and nothing else, so each
+case pairs with its 79.61° twin (three also get `purgeWrite 2`):
+
+| Step | Ma | Twin | Mx, 79.61° | MDAC fin-only φ 0 / 22.5 / 45 |
+|---|---|---|---|---|
+| s66 `gm_arc_M1.6_s66_xi90` | 1.6 | s13 | −0.0022 | +0.0094 / +0.0057 / +0.0130 |
+| s67 `gm_arc_M1.6_s67_xi90_M3p0` | 3.0 | s23 | +0.0149 | +0.0192 / +0.0253 / +0.0243 |
+| s68 `gm_arc_M1.6_s68_xi90_M2p5` | 2.5 | s22 | +0.0120 | +0.0056 / +0.0113 / +0.0171 |
+| s69 `gm_arc_M1.6_s69_xi90_M1p9` | 1.9 | s24 | −0.0060 | none |
+| s70 `gm_arc_M1.6_s70_xi90_M2p2` | 2.2 | s25 | +0.0044 | none |
+| s71 `gm_arc_M1.6_s71_xi90_M1p2` | 1.2 | s26 | +0.0022 | +0.0250 / +0.0266 / +0.0218 |
+
+Kept from the twins, so not matched to MDAC: p∞ 28.5 kPa and T∞ 288 K (Re_D
+0.63–1.57e6 against 2.33e6), the s13 mesh with its 2.9° body cells (low body
+friction), a fused fin root. The layout needs no change (`finWrap 6`, all
+block checks pass with Gmsh 4.15.2); about 3.0 M cells per sector (was 2.84).
+2000 its each (s71 4000, far field 1.2 m, as s26); queue order as listed.
+Hypothesis: the taller fin raises the roll at Ma 2.5 and 3.0 by up to 30 %,
+which would bring Ma 3.0 to the MDAC φ = 0 value (+0.019). At Ma 1.6 the roll
+is a small residual of ±0.12 terms and its change cannot be predicted: a value
+inside +0.0057 … +0.0130 means the fin angle was the cause of the wrong sign;
+a value still below zero rules it out.
+*pending*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
