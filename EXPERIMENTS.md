@@ -1668,27 +1668,31 @@ Hypothesis: the box alone does not move the roll (Mx within 0.001 of s58's
 make s64 a mesh effect.
 *pending*
 
-### s66–s71: Gmsh Mach sweep with the 90° fin (approved 2026-12-27)
+### s66–s71: Gmsh Mach sweep with the 90° fin, MDAC conditions (approved 2026-12-27)
 Every finned case so far has `xi 79.61`, from reading the report's b/2 as arc
 length. The drawings give a 90° arc (CLAUDE.md, "Reference configuration"):
 the fin is 53.2 mm tall instead of 47.9 mm and its bow 11.1 mm instead of
-8.8 mm. This repeats the s13-mesh sweep with `xi 90` and nothing else, so each
-case pairs with its 79.61° twin (three also get `purgeWrite 2`):
+8.8 mm. The sweep runs on the s33 mesh settings at the Mach numbers the MDAC
+tunnel was calibrated for (TD-77-5 Table 3, PDF p.46; no 1.9 or 2.2 there),
+T∞ from Tt, p∞ from Pt × 101.6/80 for our D as in s34. A first version of
+these steps on the s13 mesh at the old freestream (95027ac) was replaced
+before anything was solved.
 
-| Step | Ma | Twin | Mx, 79.61° | MDAC fin-only φ 0 / 22.5 / 45 |
-|---|---|---|---|---|
-| s66 `gm_arc_M1.6_s66_xi90` | 1.6 | s13 | −0.0022 | +0.0094 / +0.0057 / +0.0130 |
-| s67 `gm_arc_M1.6_s67_xi90_M3p0` | 3.0 | s23 | +0.0149 | +0.0192 / +0.0253 / +0.0243 |
-| s68 `gm_arc_M1.6_s68_xi90_M2p5` | 2.5 | s22 | +0.0120 | +0.0056 / +0.0113 / +0.0171 |
-| s69 `gm_arc_M1.6_s69_xi90_M1p9` | 1.9 | s24 | −0.0060 | none |
-| s70 `gm_arc_M1.6_s70_xi90_M2p2` | 2.2 | s25 | +0.0044 | none |
-| s71 `gm_arc_M1.6_s71_xi90_M1p2` | 1.2 | s26 | +0.0022 | +0.0250 / +0.0266 / +0.0218 |
+| Step | Ma | T∞, K | p∞, Pa | Re_D | Twin (79.61°) | Twin Mx | MDAC fin-only φ 0 / 22.5 / 45 |
+|---|---|---|---|---|---|---|---|
+| s66 `gm_arc_M1.6_s66_xi90_mdac` | 1.6 | 193.79 | 46764.6 | 2.32e6 | s34 | −0.0055 | +0.0094 / +0.0057 / +0.0130 |
+| s67 `gm_arc_M1.6_s67_xi90_M3p0_mdac` | 3.0 | 102.51 | 9892.8 | 2.30e6 | s36 | +0.0147 | +0.0192 / +0.0253 / +0.0243 |
+| s68 `gm_arc_M1.6_s68_xi90_M2p5_mdac` | 2.5 | 128.78 | 16579.0 | 2.29e6 | s35 | +0.0119 | +0.0056 / +0.0113 / +0.0171 |
+| s69 `gm_arc_M1.6_s69_xi90_M2p0_mdac` | 2.0 | 163.26 | 29247.7 | 2.30e6 | none | | none |
+| s70 `gm_arc_M1.6_s70_xi90_M1p2_mdac` | 1.2 | 217.25 | 79223.5 | 2.53e6 | none | | +0.0250 / +0.0266 / +0.0218 |
+| s71 `gm_arc_M1.6_s71_xi90_M1p3_mdac` | 1.3 | 211.70 | 75846.8 | 2.72e6 | s55 | +0.0015 | none |
 
-Kept from the twins, so not matched to MDAC: p∞ 28.5 kPa and T∞ 288 K (Re_D
-0.63–1.57e6 against 2.33e6), the s13 mesh with its 2.9° body cells (low body
-friction), a fused fin root. The layout needs no change (`finWrap 6`, all
-block checks pass with Gmsh 4.15.2); about 3.0 M cells per sector (was 2.84).
-2000 its each (s71 4000, far field 1.2 m, as s26); queue order as listed.
+Where a twin exists the fin angle is the only change. s70 and s71 use the
+1.2 m far field, as s55. The fin root is still fused (no 0.02 in gap). 2000
+its each; s70 and s71 may oscillate and need more. Queue order as listed.
+`scripts/check_fin.py` compares the fin with the report's drawing: at 90° all
+13 dimensions match, at 79.61° five fail. It is repeated on the wall of the
+first finished mesh.
 Hypothesis: the taller fin raises the roll at Ma 2.5 and 3.0 by up to 30 %,
 which would bring Ma 3.0 to the MDAC φ = 0 value (+0.019). At Ma 1.6 the roll
 is a small residual of ±0.12 terms and its change cannot be predicted: a value
