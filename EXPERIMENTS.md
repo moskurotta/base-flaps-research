@@ -1700,7 +1700,23 @@ which would bring Ma 3.0 to the MDAC φ = 0 value (+0.019). At Ma 1.6 the roll
 is a small residual of ±0.12 terms and its change cannot be predicted: a value
 inside +0.0057 … +0.0130 means the fin angle was the cause of the wrong sign;
 a value still below zero rules it out.
-*pending*
+**s66 result (2026-12-28): Ma 1.6, Mx −0.0113, wrong sign and twice s34's; the
+fin angle is not the cause of the sign.** 6,136,150 cells, 2000 its in 12.2 h,
+steady from it. 1200 (100-it means −0.01129 … −0.01133, last 300 its −0.0112 …
+−0.0114). Cx 0.6726 (p 0.5804, v 0.0922) against s34's 0.6406 and MDAC C_A
+0.640; C_Af 0.465 (MDAC 0.490), C_Ab 0.208 (0.150).
+
+| fin roll | LE bevels | flat sides (concave + convex) | TE bevels | total |
+|---|---|---|---|---|
+| s34, 79.61° | +0.0133 | −0.0759 + 0.0552 = −0.0207 | +0.0020 | −0.0054 |
+| s66, 90° | +0.0166 | −0.0736 + 0.0429 = −0.0308 | +0.0029 | −0.0113 |
+
+The change sits on the convex flat side (+0.0552 → +0.0429), mostly over its
+rear 50 mm (+0.0247 → +0.0135); the LE bevels move the other way by +0.0033.
+Both TE bevels stay separated, as in s34.
+The value is close to the JPL free-flight point (about −0.011, scatter ±0.006)
+and on the side of Paek's Euler result (−0.0165).
+*pending: s67–s71*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
