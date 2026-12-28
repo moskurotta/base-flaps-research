@@ -1716,7 +1716,21 @@ rear 50 mm (+0.0247 → +0.0135); the LE bevels move the other way by +0.0033.
 Both TE bevels stay separated, as in s34.
 The value is close to the JPL free-flight point (about −0.011, scatter ±0.006)
 and on the side of Paek's Euler result (−0.0165).
-*pending: s67–s71*
+**s67 result (2026-12-28): Ma 3.0, Mx +0.0232, inside the MDAC φ scatter
+(+0.0192 / +0.0253 / +0.0243); the Ma 3.0 shortfall was the short fin.**
+6,136,150 cells, 2000 its in 13.5 h, steady (+0.02321 … +0.02323 from it.
+1000). The roll rises 58 % on s36 (+0.0147), twice the hypothesis' 30 %.
+Cx 0.4338 (p 0.3606, v 0.0731) against s36's 0.4177 and MDAC C_A 0.403, so 8 %
+high (was 4 %); C_Af 0.319, C_Ab 0.115 (s36 0.304 / 0.114).
+
+| fin roll | LE bevels | flat sides (concave + convex) | TE bevels | total |
+|---|---|---|---|---|
+| s36, 79.61° | −0.0003 | −0.0075 + 0.0219 = +0.0144 | +0.0006 | +0.0147 |
+| s67, 90° | −0.0004 | −0.0005 + 0.0233 = +0.0228 | +0.0008 | +0.0232 |
+
+The gain is on the concave flat side. At Ma 1.6 (s66) the change was on the
+convex side and of the opposite sign, so the wrong sign there has another cause.
+*pending: s68–s71*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
