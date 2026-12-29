@@ -1730,7 +1730,24 @@ high (was 4 %); C_Af 0.319, C_Ab 0.115 (s36 0.304 / 0.114).
 
 The gain is on the concave flat side. At Ma 1.6 (s66) the change was on the
 convex side and of the opposite sign, so the wrong sign there has another cause.
-*pending: s68–s71*
+
+**s68 result (2026-12-29): Ma 2.5, Mx +0.0200, above the TD-77-5 φ scatter
+(+0.0056 / +0.0113 / +0.0171), 8 % above RD-77-4's value for the same MDAC test
+(+0.0185, Fig. 8, PDF p.17).** 6,136,150 cells, 2000 its (paused for 1 h at
+it. 65, resumed in place), steady (+0.0199 … +0.0201 over the last 300 its).
+The roll rises 68 % on s35 (+0.0119), so s35 sat inside the scatter only because
+of the short fin. The two reports disagree by a factor of 3.3 at φ = 0, so this
+Mach number does not decide between pass and fail.
+Cx 0.4991 (p 0.4196, v 0.0795) against s35's 0.4784 and MDAC C_A 0.459, so 9 %
+high (was 4 %); C_Af 0.355, C_Ab 0.145 (s35 0.336 / 0.142).
+
+| fin roll | LE bevels | flat sides (concave + convex) | TE bevels | total |
+|---|---|---|---|---|
+| s35, 79.61° | +0.0009 | −0.0109 + 0.0212 = +0.0103 | +0.0007 | +0.0119 |
+| s68, 90° | +0.0008 | −0.0062 + 0.0245 = +0.0183 | +0.0007 | +0.0200 |
+
+Both flat sides gain, the concave one slightly more.
+*pending: s69–s71*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
