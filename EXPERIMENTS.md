@@ -1747,7 +1747,22 @@ high (was 4 %); C_Af 0.355, C_Ab 0.145 (s35 0.336 / 0.142).
 | s68, 90° | +0.0008 | −0.0062 + 0.0245 = +0.0183 | +0.0007 | +0.0200 |
 
 Both flat sides gain, the concave one slightly more.
-*pending: s69–s71*
+
+**s69 result (2026-12-30): Ma 2.0, Mx +0.0023, just above zero.** 6,136,150
+cells, 2000 its in 14.0 h, steady (+0.0023 … +0.0024 over the last 300 its).
+There is no old-fin twin and no MDAC point at this Mach number. A straight line
+from s66 (Ma 1.6, −0.0113) puts the sign change at Ma ≈ 1.93; the 79.61° runs
+on the s13 mesh crossed at about 2.05. JPL and Paek's Euler cross near 1.8.
+Cx 0.5993 (p 0.5137, v 0.0856); C_Af 0.421, C_Ab 0.178.
+
+| fin roll | LE bevels | flat sides (concave + convex) | TE bevels | total |
+|---|---|---|---|---|
+| s69, 90° | +0.0159 | −0.0075 − 0.0100 = −0.0174 | +0.0038 | +0.0023 |
+
+The LE bevels still give the Ma 1.6 value (s66 +0.0166) and are gone by Ma 2.5
+(s68 +0.0008), while the flat sides go from −0.0308 to +0.0183: the small total
+is a balance of two terms seven times its size.
+*pending: s70–s71*
 
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
