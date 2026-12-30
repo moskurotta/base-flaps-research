@@ -1764,6 +1764,28 @@ The LE bevels still give the Ma 1.6 value (s66 +0.0166) and are gone by Ma 2.5
 is a balance of two terms seven times its size.
 *pending: s70–s71*
 
+### s72–s76: more Mach numbers for the 90° fin sweep (approved 2026-12-30)
+Same mesh settings, fin and solver as s66–s71; only the freestream changes.
+TD-77-5 Table 3 has no row at these Mach numbers, so Tt and Pt are
+interpolated linearly between its neighbouring rows (1.3, 1.6, 2.0, 2.5), as
+in s56; p∞ is the static pressure × 101.6/80. There is no MDAC fin-only point
+at any of them.
+
+| Step | Ma | T∞, K | p∞, Pa | Re_D | Far field | 79.61° twin (Mx) |
+|---|---|---|---|---|---|---|
+| s72 `gm_arc_M1.6_s72_xi90_M1p8_mdac` | 1.8 | 178.06 | 37211.2 | 2.33e6 | 0.6 m | none |
+| s73 `gm_arc_M1.6_s73_xi90_M1p4_mdac` | 1.4 | 205.83 | 64855.2 | 2.59e6 | 1.2 m | s56 (+0.0022) |
+| s74 `gm_arc_M1.6_s74_xi90_M2p2_mdac` | 2.2 | 148.49 | 23438.0 | 2.32e6 | 0.6 m | none (s25: s13 mesh, other Re, +0.0044) |
+| s75 `gm_arc_M1.6_s75_xi90_M1p9_mdac` | 1.9 | 170.53 | 33030.8 | 2.32e6 | 0.6 m | none (s24: s13 mesh, other Re, −0.0060) |
+| s76 `gm_arc_M1.6_s76_xi90_M1p5_mdac` | 1.5 | 199.84 | 55178.9 | 2.46e6 | 1.2 m | none |
+
+2000 its each, in this order, started by a second queue once s71 ends. s73
+and s76 may oscillate, as s56 and s70 do: quote the mean of the last 500 its.
+Hypothesis: the sign change lies between Ma 1.9 and 2.0 (linear estimate from
+s66 and s69: 1.93), so s72 and s75 are negative and s74 is about +0.009; the
+most negative roll lies between Ma 1.4 and 1.8.
+*pending: s72–s76*
+
 ### Planned
 - extend finwake from it. 1000 (restart, +500–1000 its) to converge Cx / C_Ab
 - s02 redo with the sleeve stopping at x = 0.80 (removes the base-region confound)
